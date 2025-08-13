@@ -1,0 +1,19 @@
+<%- include("partials/header") %>
+
+<h2><%= item ? "Edit Item" : "Add New Item" %></h2>
+
+<form action="<%= item ? '/categories/'+ categoryId + '/items/' + item.id + '/edit' : '/categories/' + categoryId + '/items/new' %>" method="POST">
+  <label for="name">Item Name:</label><br>
+  <input type="text" id="name" name="name" value="<%= item ? item.name : '' %>" required>
+  <br><br>
+
+  <label for="description">Description:</label><br>
+  <textarea id="description" name="description" required><%= item ? item.description : '' %></textarea>
+  <br><br>
+
+  
+
+  <button type="submit">Save</button>
+</form>
+
+<%- include("partials/footer") %>

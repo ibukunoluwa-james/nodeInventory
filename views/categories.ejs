@@ -1,0 +1,19 @@
+<%- include("partials/header") %>
+
+<h2>Categories</h2>
+
+<a href="/categories/new">➕ Add Category</a>
+
+<ul>
+  <% categories.forEach(cat => { %>
+    <li>
+      <a href="/categories/<%= cat.id %>/items"><%= cat.name %></a>
+      (<a href="/categories/<%= cat.id %>/edit">Edit</a> |
+       <form action="/categories/<%= cat.id %>/delete" method="GET" style="display:inline;">
+         <button type="submit">Delete</button>
+       </form>)
+    </li>
+  <% }) %>
+</ul>
+
+<%- include("partials/footer") %>

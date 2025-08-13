@@ -1,0 +1,12 @@
+<%- include("partials/header") %>
+
+<h2><%= category ? "Edit Category" : "Add New Category" %></h2>
+
+<form action="<%= category ? '/categories/' + category.id + '/edit' : '/categories/new' %>" method="POST">
+  <label for="name">Category Name:</label><br>
+  <input type="text" id="name" name="name" value="<%= category ? category.name : '' %>" required>
+  <br><br>
+  <button type="submit">Save</button>
+</form>
+
+<%- include("partials/footer") %>
